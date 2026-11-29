@@ -1,9 +1,22 @@
 {
   "routes": [
-    { "src": "/", "dest": "/api/index" },
-    { "handle": "filesystem" }
+    {
+      "src": "/",
+      "dest": "/api/index"
+    },
+    {
+      "handle": "filesystem"
+    }
   ],
   "functions": {
-    "api/index.js": { "includeFiles": "{index.html,config.js}" }
-  }
+    "api/index.js": {
+      "includeFiles": "{index.html,config.js}"
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/sync",
+      "schedule": "30 18 * * *"
+    }
+  ]
 }

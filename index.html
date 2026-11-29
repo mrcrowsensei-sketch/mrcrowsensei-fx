@@ -8,7 +8,7 @@ if(lg){css+='.lg0 svg,.clg svg{display:none}.lg0,.clg{background:'+U(lg)+' cente
 if(fl){css+='.ft-top .lg0 svg{display:none}.ft-top .lg0{background:'+U(fl)+' center/cover!important}';pl+='<link rel="preload" as="image" href="'+fl+'">'}
 if(LS.getItem('cs_nb')==='1')document.documentElement.classList.add('nb');
 if(navigator.webdriver||/HeadlessChrome|Lighthouse|Vercel|bot|crawl|spider|screenshot/i.test(navigator.userAgent))document.documentElement.classList.add('nol');
-document.write('<style>'+css+'</style>'+pl)}catch(e){}</script>
+document.write('<style>'+css+'</style>'+pl);document.documentElement.classList.add('ldf');requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add('ldon')})})}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -486,8 +486,9 @@ html.ml .hc>p,html.ml .ab p,html.ml #faq details p,html.ml .cbr .sub,html.ml .ft
 .tav span{background-size:cover!important;background-position:center!important;overflow:hidden}
 .tav span{margin-left:-9px}.tav span:first-child{margin-left:0}
 .tav span:nth-child(1){z-index:4}.tav span:nth-child(2){z-index:3}.tav span:nth-child(3){z-index:2}.tav span:nth-child(4){z-index:1}
-.lw{animation:ldIn 1s cubic-bezier(.22,1,.36,1) .12s backwards}
-@keyframes ldIn{from{opacity:0;scale:.86}to{opacity:1;scale:1}}
+.ldf .lw{opacity:0;scale:.86}
+.lw{transition:opacity .75s cubic-bezier(.22,1,.36,1),scale .75s cubic-bezier(.22,1,.36,1)}
+.ldon .lw{opacity:1;scale:1}
 .tav span{margin-left:-3px;border:2px solid var(--bg,#0d0a14)!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.22)!important}
 .tav span:first-child{margin-left:0}
 .tav span{margin-left:-8px!important;box-shadow:-8px 0 16px rgba(0,0,0,.65),0 0 0 1.5px rgba(167,139,250,.42)!important;z-index:auto!important}
@@ -771,7 +772,7 @@ var spq=0;addEventListener('scroll',function(){if(!spq){spq=1;requestAnimationFr
 function countUp(){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('nol'),els=[].slice.call(document.querySelectorAll('.stats b'));
  els.forEach(function(el){var n=parseFloat(el.dataset.n),s=el.dataset.s||'',p=el.parentNode;el.textContent=n+s;p.style.minWidth=p.offsetWidth+'px'});
  if(rm)return;
- els.forEach(function(el,i){var n=parseFloat(el.dataset.n),s=el.dataset.s||'',d=2200+i*250,t0=0,last=-1;el.textContent='0'+s;
+ els.forEach(function(el,i){var n=parseFloat(el.dataset.n),s=el.dataset.s||'',d=1700+i*180,t0=0,last=-1;el.textContent='0'+s;
   requestAnimationFrame(function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d),e=.6*Math.sin(k*Math.PI/2)+.4*k,v=k>=1?n:Math.round(n*e);if(v!==last){last=v;el.textContent=v+s}if(k<1)requestAnimationFrame(f)})})}
 function splitText(el,mode){var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){if(!c.textContent.trim())return;var f=document.createDocumentFragment();(/L$|letters/.test(mode)?c.textContent.split(''):c.textContent.split(/(\s+)/)).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var w=document.createElement('span');w.className='aw';var x=document.createElement('span');x.className='ai';x.style.setProperty('--i',i++);x.textContent=p;w.appendChild(x);f.appendChild(w)});c.parentNode.replaceChild(f,c)}else if(c.nodeType===1&&!/\b(sw|nw)\b/.test(c.className)){walk(c)}})})(el);el.dataset.a=mode}
 function splitAll(){document.querySelectorAll('#work h2,#clients h2,#about h2,#faq h2').forEach(function(h){if(h.dataset.c!=null){var E2=function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')};h.innerHTML=(h.dataset.b?E2(h.dataset.b)+' ':'')+(h.dataset.c?'<span class="grad">'+E2(h.dataset.c)+'</span>':'');return}var w=h.textContent.trim().split(/\s+/),l=w.pop();h.innerHTML=(w.length?w.join(' ')+' ':'')+'<span class="grad">'+l+'</span>'});document.querySelectorAll('.tag').forEach(function(t){t.dataset.a='tag'});[['h1','rise'],['#work h2','rise'],['#clients h2','rise'],['#about h2','rise'],['#faq h2','rise'],['#contact h2','rise'],['.cbox h3','rise'],['.hc>p','fade'],['.sub','fade'],['.ab p','fade'],['.ft-d','fade']].forEach(function(p){document.querySelectorAll(p[0]).forEach(function(el){splitText(el,p[1])})})}
