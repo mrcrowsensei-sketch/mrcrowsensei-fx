@@ -23,6 +23,7 @@ module.exports = async (req, res) => {
       const sn = it.snippet || {}, st = it.statistics || {}, p = sn.thumbnails || {};
       if (!st.hiddenSubscriberCount) c.s = +st.subscriberCount || 0;
       if (sn.title) c.n = sn.title;
+      if (sn.customUrl) c.h = sn.customUrl.replace(/^@/, '');
       const pic = (p.medium || p.default || {}).url; if (pic) c.pic = pic;
       const bu = ((it.brandingSettings || {}).image || {}).bannerExternalUrl; c.ban = bu ? (bu.indexOf('=') < 0 ? bu + '=w1280-fcrop64=1,32b75a57cd48a5a8-k-c0xffffffff-no-nd-rj' : bu) : '';
       c.t = 'auto-updated'; n++;
