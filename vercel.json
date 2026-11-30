@@ -1,7 +1,18 @@
 {
   "routes": [
     {
-      "src": "/",
+      "src": "^/admin\\.html$",
+      "status": 308,
+      "headers": {
+        "Location": "/admin"
+      }
+    },
+    {
+      "src": "^/admin/?$",
+      "dest": "/admin.html"
+    },
+    {
+      "src": "^/$",
       "dest": "/api/index"
     },
     {
