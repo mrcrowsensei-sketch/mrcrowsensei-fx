@@ -493,6 +493,8 @@ html.ml .hc>p,html.ml .ab p,html.ml #faq details p,html.ml .cbr .sub,html.ml .ft
 .tav span:first-child{margin-left:0}
 .tav span{margin-left:-8px!important;box-shadow:-8px 0 16px rgba(0,0,0,.65),0 0 0 1.5px rgba(167,139,250,.42)!important;z-index:auto!important}
 .tav span:first-child{margin-left:0!important}
+.cnav{gap:18px!important;flex-wrap:nowrap}.cnav .cnb{flex:none}.cdots{min-width:0;flex:0 1 auto;justify-content:center}
+.cdots span.sm{transform:scale(.62);opacity:.55}
 </style>
 </head>
 <body class="ld">
@@ -729,7 +731,9 @@ function ccard(c,i){var h=i*43+20;return '<div class="cc"><div class="cb'+(c.ban
  function selNow(i){var o=kids[selIdx],nn=kids[i];selIdx=i;if(o){o.style.transition='none';o.classList.remove('sel')}if(nn){nn.style.transition='none';nn.classList.add('sel')}void car.offsetWidth;if(o)o.style.transition='';if(nn)nn.style.transition=''}
  function resume(ms){clearTimeout(idle);idle=setTimeout(function(){user=false;sel(null)},ms)}
  function near(){var b=0,bd=1e9;for(var i=0;i<kids.length;i++){var d=Math.abs(cL(i)-car.scrollLeft);if(d<bd){bd=d;b=i}}return b}
- function act(){var b=near()%n;if(b==curI)return;curI=b;for(var i=0;i<n;i++)chips[i].classList.toggle('on',i==b)}
+ function dotMax(nav){var w=Math.min((nav&&nav.clientWidth)||350,innerWidth-40),f=function(x){return Math.max(3,Math.floor((x-80-36-22)/15)+1)},ph=f(350);return innerWidth>=900?ph+4:Math.min(f(w),ph+2)}
+function winDots(box,cur,max){var d=box.children,n=d.length,st=n<=max?0:Math.max(0,Math.min(n-max,cur-Math.floor(max/2)));for(var i=0;i<n;i++){var sh=i>=st&&i<st+max;d[i].style.display=sh?'':'none';d[i].classList.toggle('sm',n>max&&sh&&((i==st&&st>0)||(i==st+max-1&&st+max<n)))}}
+function act(){var b=near()%n;if(b==curI)return;curI=b;for(var i=0;i<n;i++)chips[i].classList.toggle('on',i==b);winDots(dots,b,dotMax(document.querySelector('.cnav')))}
  function to(idx,ms){var v=cL(idx),a=car.scrollLeft,t0=performance.now();ms=Math.min(1300,Math.max(ms,Math.abs(v-a)*1.2+380));sp=0;user=true;clearTimeout(idle);glide=function(t){var k=Math.max(0,Math.min(1,(t-t0)/ms)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;put(a+(v-a)*e);if(k>=1){glide=null;resume(350)}}}
  function pickIdx(i){var best=i,bd=1e9;for(var k=0;k<reps;k++){var idx=i+k*n,d=Math.abs(cL(idx)-car.scrollLeft);if(d<bd){bd=d;best=idx}}return best}
  car.addEventListener('scroll',function(){if(exp!=null&&Math.abs(car.scrollLeft-exp)<1.5){}else{car.style.setProperty('--fx',0);lastSc=performance.now();var d=car.scrollLeft-pos;pos=car.scrollLeft;wrap()}act()},{passive:true});
@@ -749,7 +753,7 @@ function ccard(c,i){var h=i*43+20;return '<div class="cc"><div class="cb'+(c.ban
  $('cpv').onclick=function(){var b=Math.max(0,near()-1);sel(b);to(b,550)};
  dots.onclick=function(e){var i=e.target.dataset.i;if(i==null)return;var idx=pickIdx(+i);sel(idx);to(idx,600)};
  new IntersectionObserver(function(en){inView=en[0].isIntersecting},{threshold:0}).observe(car);
- var lw=innerWidth;addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;var k0=near();calc();put(cL(n+k0%n))});
+ var lw=innerWidth;addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;winDots(dots,Math.max(curI,0),dotMax(document.querySelector('.cnav')));var k0=near();calc();put(cL(n+k0%n))});
  put(cL(n));act();
  (function lp(t){var dt=Math.min(.05,(t-last)/1000);last=t;if(glide)glide(t);else{var ok=!user&&inView&&!RMc&&FX.autoScroll&&t-lastSc>200;sp=!ok?0:(hover?Math.max(0,sp-dt*5):Math.min(1,sp+dt*2.2));if(ok&&sp>0)put(pos+dir*46*[.6,1,1.7][FX.speed-1]*dt*sp*sp*(3-2*sp));wrap()}requestAnimationFrame(lp)})(performance.now())})();
 (function(){var cur=null,tm=null;function off(){if(cur){cur.classList.remove('hv');cur=null}}
